@@ -1,15 +1,34 @@
+import json
 from typing import Union
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import JSONResponse
+from eurostat_requester.requester import EurostatRequester
 
 app = FastAPI()
+eurostat_requester = EurostatRequester()
 
+# Custom exception handler
+@app.exception_handler(HTTPException)
+async def custom_http_exception_handler(request: Request, exc: HTTPException):
+    if isinstance(exc.detail, dict) and "application_error_code" in exc.detail:
+        application_error_code = exc.detail["application_error_code"]
+        message = exc.detail.get("message", "")
+    else:
+        application_error_code = 1000  # default application code
+        message = exc.detail
+    return JSONResponse(
+        status_code=exc.status_code,
+        content={
+            "code": application_error_code,
+            "error_message": message,
+        },
+    )
 
-@app.get("/")
-def read_root():
-    return {"Hello": "World"}
-
-
-@app.get("/items/{item_id}")
-def read_item(item_id: int, q: Union[str, None] = None):
-    return {"item_id": item_id, "q": q}
+@app.get("/v1/data/{dataset_code}")
+def get_code_toc(dataset_code: str, geo: Union[str, None] = None):
+    try:
+        toc = eurostat_requester.get_toc(dataset_code)    
+        return toc
+    except ValueError as e:
+        raise HTTPException(status_code=404, detail={"message": str(e), "application_error_code": 800})
