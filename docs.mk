@@ -1,6 +1,12 @@
 
-## Tareas
+Migrations:
+To run migration in local (not docker) change in .env POSTGRES_HOST=db from db to localhost
+```bash
+$ alembic revision --autogenerate -m "Change done"
+$ alembic upgrade head
+```
 
+## Tareas
 REMEBER ACTIVATE / DEACTIVATE .ENV
 
 - Crear base de datos sql.
