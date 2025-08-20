@@ -1,6 +1,6 @@
 import eurostat
 
-class EurostatRequester:
+class EurostatClient:
 
     def get_toc(self, code: str) -> dict:
         data = eurostat.get_toc(dataset=code)

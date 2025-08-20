@@ -1,5 +1,5 @@
 from sqlalchemy import Column, Integer, String, DateTime, JSON
-from database import Base
+from app.db.base import Base
 
 class DataSet(Base):
     __tablename__ = "datasets"
