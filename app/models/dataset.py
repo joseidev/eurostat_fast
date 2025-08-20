@@ -1,4 +1,5 @@
-from sqlalchemy import Column, Integer, String, DateTime, JSON
+from sqlalchemy import Column, Integer, String, DateTime, JSON, Text
+from sqlalchemy.sql import func
 from app.db.base import Base
 
 class DataSet(Base):
@@ -6,9 +7,11 @@ class DataSet(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     code = Column(String, unique=True, nullable=False)
-    last_update = Column(DateTime, nullable=False)
-    description = Column(String, nullable=False)
+    eurostat_last_update = Column(DateTime, nullable=False)
+    description = Column(Text, nullable=False)
     data_start = Column(Integer, nullable=False )
     data_end = Column(Integer, nullable=False )
-    fix_params = Column(JSON)
-    query_params = Column(JSON)
+    fix_params = Column(JSON, nullable=True)
+    query_params = Column(JSON, nullable=True)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+    updated_at = Column(DateTime(timezone=True), onupdate=func.now())
