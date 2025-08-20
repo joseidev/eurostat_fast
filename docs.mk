@@ -1,0 +1,35 @@
+
+## Tareas
+
+REMEBER ACTIVATE / DEACTIVATE .ENV
+
+- Crear base de datos sql.
+- Añadir registros de los datasets que me interesen.
+- Crear endpoint que devuelve metada de todos los códigos disponibles.
+- Campos tabla:
+code: 'tps00203'
+last_update of data: 2025-06-12T23:00:00+0200
+description: 'Total unemployment rate'
+data_start: 2013
+data_end: 2014
+fixed_filtered_params: {'F': 'A', 'age':'Y15-74', 'unit': 'PCT_ACT', 'sex': 'T'}
+query_params: ['geo': ['EU27_2020', 'EA20', 'BE', 'BG', 'CZ', 'DK', 'DE', 'EE', 'IE', 'EL', 'ES', 'FR', 'HR', 'IT', 'CY', 'LV', 'LT', 'LU', 'HU', 'MT', 'NL', 'AT', 'PL', 'PT', 'RO', 'SI', 'SK', 'FI', 'SE', 'IS', 'NO', 'CH', 'BA', 'ME', 'MK', 'RS', 'TR', 'AL', 'EA19', 'LI', 'UK']]
+
+
+Crear endpoint que devuelve metadata de código específico
+
+
+Proceso:
+- Añado dataset a tabla
+- Pruebo que endpoint soporte query query_params
+- Respuesta query
+description: "Lo que sea"
+fixed_filtered_params: {'F': 'A', 'age':'Y15-74', 'unit': 'PCT_ACT', 'sex': 'T'}
+values: [...]
+
+
+### Endpoints
+
+/metadata
+/metadata/<dataset_code>
+/data/<dataset_code>/?[queryparams]

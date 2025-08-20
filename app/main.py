@@ -1,12 +1,25 @@
 import json
 from typing import Union
-
+import asyncio
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
-from eurostat_requester.requester import EurostatRequester
+from .database import async_session, Base, engine
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from .eurostat_requester.requester import EurostatRequester
 
 app = FastAPI()
 eurostat_requester = EurostatRequester()
+
+async def get_db():
+    async with async_session() as session:
+        yield session
+
+# Inicializar la base de datos al arrancar
+@app.on_event("startup")
+async def startup():
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
 
 # Custom exception handler
 @app.exception_handler(HTTPException)
