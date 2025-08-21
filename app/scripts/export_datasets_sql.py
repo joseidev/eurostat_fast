@@ -73,8 +73,8 @@ def export_datasets_to_csv(session, output_file="datasets_export.csv"):
                 'description': dataset.description,
                 'data_start': dataset.data_start,
                 'data_end': dataset.data_end,
-                'fix_params': str(dataset.fix_params) if dataset.fix_params else None,
-                'query_params': str(dataset.query_params) if dataset.query_params else None,
+                'fix_params': dataset.fix_params if dataset.fix_params else None,
+                'query_params': dataset.query_params if dataset.query_params else None,
                 'created_at': dataset.created_at.isoformat() if dataset.created_at else None,
                 'updated_at': dataset.updated_at.isoformat() if dataset.updated_at else None
             }
