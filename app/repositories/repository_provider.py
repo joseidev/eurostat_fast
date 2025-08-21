@@ -1,6 +1,6 @@
-from app.repositories.dataset_repository import DataSetRepository
+from app.repositories.dataset_repository import DatasetRepository
 from app.db.session import async_session
 
-async def get_dataset_repository() -> DataSetRepository:
+async def get_dataset_repository() -> DatasetRepository:
     async with async_session() as session:
-        yield DataSetRepository(session)
+        yield DatasetRepository(session)

@@ -2,7 +2,7 @@ from pydantic import BaseModel
 from datetime import datetime
 from typing import Optional, Dict, Any
 
-class DataSetResponse(BaseModel):
+class DatasetResponse(BaseModel):
     id: int
     code: str
     eurostat_last_update: datetime
