@@ -3,4 +3,4 @@ from app.db.session import async_session
 
 async def get_dataset_repository() -> DatasetRepository:
     async with async_session() as session:
-        yield DatasetRepository(session)
+        return DatasetRepository(session)

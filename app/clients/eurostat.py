@@ -1,4 +1,5 @@
 import eurostat
+from typing import Optional
 
 class EurostatClient:
 
@@ -10,3 +11,6 @@ class EurostatClient:
             return dict(zip(keys, values))
         else:
             raise ValueError("Data not available")
+
+    def get_data(self, dataset_code: str, filter_params: Optional[dict]) -> dict:
+        return eurostat.get_data(dataset_code, filter_pars=filter_params)

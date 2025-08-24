@@ -1,5 +1,10 @@
 
 
+# Obtener valores de un dataset con parametros de la tabla dataset
+
+
+
+
 # Script importar csv a tabla
 
 ## Ejecuta el comando y exporta en el host en vez de en el contenedor
