@@ -55,7 +55,7 @@ def export_datasets_to_csv(session, output_file="datasets_export.csv"):
     # Definir los campos a exportar
     fieldnames = [
         'id', 'code', 'eurostat_last_update', 'description', 
-        'data_start', 'data_end', 'fix_params', 'query_params',
+        'data_start', 'data_end', 'fixed_params', 'query_params',
         'created_at', 'updated_at'
     ]
     
@@ -73,7 +73,7 @@ def export_datasets_to_csv(session, output_file="datasets_export.csv"):
                 'description': dataset.description,
                 'data_start': dataset.data_start,
                 'data_end': dataset.data_end,
-                'fix_params': dataset.fix_params if dataset.fix_params else None,
+                'fixed_params': dataset.fixed_params if dataset.fixed_params else None,
                 'query_params': dataset.query_params if dataset.query_params else None,
                 'created_at': dataset.created_at.isoformat() if dataset.created_at else None,
                 'updated_at': dataset.updated_at.isoformat() if dataset.updated_at else None

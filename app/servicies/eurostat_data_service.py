@@ -17,7 +17,7 @@ class EurostatDataService:
             dataset: Dataset = await self.dataset_repository.get_by_code(dataset_code)
         except:
             return []
-        params = dataset.fix_params
+        params = dataset.fixed_params
         if query_params:
             params |= query_params
         return self.eurostat_client.get_data(dataset_code, filter_params=params)        

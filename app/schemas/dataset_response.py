@@ -7,9 +7,9 @@ class DatasetResponse(BaseModel):
     code: str
     eurostat_last_update: datetime
     description: str
-    data_start: int
-    data_end: int
-    fix_params: Optional[Dict[str, Any]] = None
+    data_start: str
+    data_end: str
+    fixed_params: Optional[Dict[str, Any]] = None
     query_params: Optional[Dict[str, Any]] = None
     created_at: datetime
     updated_at: Optional[datetime]

@@ -1,8 +1,8 @@
-"""Initial migration
+"""initial_migration
 
-Revision ID: 0a6e5e1d3f1a
+Revision ID: b926b957fea1
 Revises: 
-Create Date: 2025-08-20 22:14:12.738705
+Create Date: 2025-08-26 20:13:05.514613
 
 """
 from typing import Sequence, Union
@@ -12,7 +12,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision: str = '0a6e5e1d3f1a'
+revision: str = 'b926b957fea1'
 down_revision: Union[str, Sequence[str], None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
@@ -26,9 +26,9 @@ def upgrade() -> None:
     sa.Column('code', sa.String(), nullable=False),
     sa.Column('eurostat_last_update', sa.DateTime(), nullable=False),
     sa.Column('description', sa.Text(), nullable=False),
-    sa.Column('data_start', sa.Integer(), nullable=False),
-    sa.Column('data_end', sa.Integer(), nullable=False),
-    sa.Column('fix_params', sa.JSON(), nullable=True),
+    sa.Column('data_start', sa.String(), nullable=False),
+    sa.Column('data_end', sa.String(), nullable=False),
+    sa.Column('fixed_params', sa.JSON(), nullable=True),
     sa.Column('query_params', sa.JSON(), nullable=True),
     sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=True),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=True),
