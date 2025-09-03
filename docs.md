@@ -13,9 +13,11 @@
 $ docker compose run --rm -v "$PWD:/app" app python -m app.scripts.export_datasets_sql
 ```
 
-### Ejecutar migraciones
+### Ejecutar migraciones en local
 
-To run migration in local (not docker) change in .env POSTGRES_HOST=db from db to localhost
+- Change .env POSTGRES_HOST=db to localhost
+- Environment has to be running:
+- Run $ make run
 
 ```bash
 $ alembic revision --autogenerate -m "Description of change done"
