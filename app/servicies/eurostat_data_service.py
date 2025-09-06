@@ -1,7 +1,7 @@
 from app.clients.eurostat import EurostatClient
 from app.models.dataset import Dataset
 from app.repositories.dataset_repository import DatasetRepository
-from typing import Optional
+from typing import Optional, List, Dict, Any
 
 class EurostatDataService:
     def __init__(
@@ -11,6 +11,28 @@ class EurostatDataService:
     ):
         self.eurostat_client = eurostat_client
         self.dataset_repository = dataset_repository
+
+    def _transform_to_dicts(self, raw_data: List[List[Any]]) -> List[Dict[str, Any]]:
+        """Transform Eurostat array format to list of dictionaries"""
+        if not raw_data or len(raw_data) < 2:
+            return []
+        
+        # First array contains the column headers
+        headers = raw_data[0]
+        
+        # Subsequent arrays contain the data rows
+        data_rows = raw_data[1:]
+        
+        # Convert each data row to a dictionary
+        result = []
+        for row in data_rows:
+            if len(row) == len(headers):
+                row_dict = {}
+                for i, header in enumerate(headers):
+                    row_dict[header] = row[i]
+                result.append(row_dict)
+        
+        return result
     
     async def get_data(self, dataset_code: str, query_params: Optional[dict]):
         try: 
@@ -20,5 +42,6 @@ class EurostatDataService:
         params = dataset.fixed_params
         if query_params:
             params |= query_params
-        return self.eurostat_client.get_data(dataset_code, filter_params=params)        
+        raw_data = self.eurostat_client.get_data(dataset_code, filter_params=params)
+        return self._transform_to_dicts(raw_data)
         
