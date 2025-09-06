@@ -11,6 +11,8 @@
 
 ```bash
 $ docker compose run --rm -v "$PWD:/app" app python -m app.scripts.export_datasets_sql
+$ docker compose run --rm -v "$PWD:/app" app python -m app.scripts.export_parameter_values_sql
+$ docker compose run --rm -v "$PWD:/app" app python -m app.scripts.export_parameters_sql
 ```
 
 ### Ejecutar migraciones en local
