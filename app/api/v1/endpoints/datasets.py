@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends, HTTPException, Query
-from typing import Optional
+from typing import Optional, List
 from app.schemas.dataset_response import DatasetResponse
 from app.repositories.repository_provider import get_dataset_repository
 from app.repositories.dataset_repository import DatasetRepository
@@ -30,7 +30,7 @@ async def read_metadata_by_code(
 @router.get("/data/{dataset_code}")
 async def read_data(
     dataset_code: str,
-    geo: Optional[str] = Query(None),
+    geo: Optional[List[str]] = Query(None),
     eurostat_service: EurostatDataService = Depends(get_eurostat_data_service)
 ):
     query_params: dict = {}
