@@ -11,8 +11,6 @@ class DatasetResponse(BaseModel):
     data_end: str
     fixed_params: Optional[Dict[str, Any]] = None
     query_params: Optional[Dict[str, Any]] = None
-    created_at: datetime
-    updated_at: Optional[datetime]
 
     class Config:
         from_attributes = True  # This allows Pydantic to read from SQLAlchemy models

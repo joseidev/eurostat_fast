@@ -7,7 +7,7 @@ class Dataset(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     code = Column(String, unique=True, nullable=False)
-    eurostat_last_update = Column(DateTime, nullable=False)
+    eurostat_last_update = Column(DateTime(timezone=True), nullable=False)
     name = Column(Text, nullable=False)
     data_start = Column(String, nullable=False )
     data_end = Column(String, nullable=False )
