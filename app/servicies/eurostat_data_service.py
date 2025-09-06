@@ -12,6 +12,14 @@ class EurostatDataService:
         self.eurostat_client = eurostat_client
         self.dataset_repository = dataset_repository
 
+    def _clean_header(self, header: str) -> str:
+        """Clean Eurostat column headers"""
+        # Handle geo\\TIME_PERIOD pattern
+        if header.startswith("geo\\"):
+            return "geo"
+    
+        return header
+
     def _transform_to_dicts(self, raw_data: List[List[Any]]) -> List[Dict[str, Any]]:
         """Transform Eurostat array format to list of dictionaries"""
         if not raw_data or len(raw_data) < 2:
@@ -19,6 +27,9 @@ class EurostatDataService:
         
         # First array contains the column headers
         headers = raw_data[0]
+
+        # Clean up headers
+        headers = [self._clean_header(header) for header in headers]
         
         # Subsequent arrays contain the data rows
         data_rows = raw_data[1:]
