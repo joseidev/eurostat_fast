@@ -6,7 +6,7 @@ class DatasetResponse(BaseModel):
     id: int
     code: str
     eurostat_last_update: datetime
-    description: str
+    name: str
     data_start: str
     data_end: str
     fixed_params: Optional[Dict[str, Any]] = None
