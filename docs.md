@@ -10,9 +10,10 @@
 - Ejecuta el comando y exporta en el host en vez de en el contenedor
 
 ```bash
-$ docker compose run --rm -v "$PWD:/app" app python -m app.scripts.export_datasets_sql
-$ docker compose run --rm -v "$PWD:/app" app python -m app.scripts.export_parameter_values_sql
-$ docker compose run --rm -v "$PWD:/app" app python -m app.scripts.export_parameters_sql
+docker compose run --rm -v "$PWD:/app" app python -m app.scripts.export_datasets_sql
+docker compose run --rm -v "$PWD:/app" app python -m app.scripts.export_parameter_values_sql
+docker compose run --rm -v "$PWD:/app" app python -m app.scripts.export_parameters_sql
+docker compose run --rm -v "$PWD:/app" app python -m app.scripts.export_all_sql
 ```
 
 ### Ejecutar migraciones en local

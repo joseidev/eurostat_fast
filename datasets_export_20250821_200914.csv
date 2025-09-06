@@ -1,2 +1,0 @@
-id,code,eurostat_last_update,description,data_start,data_end,fix_params,query_params,created_at,updated_at
-1,TPS00203,2025-06-12T23:00:00,Total unemployment rate,2013,2024,"{'freq': 'A', 'age': 'Y15-74', 'unit': 'PC_ACT', 'sex': 'T'}",,2025-08-21T17:41:00.081478+00:00,

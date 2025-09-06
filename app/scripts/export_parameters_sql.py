@@ -89,7 +89,7 @@ def main():
         
         # Generar nombre de archivo con timestamp
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        output_file = f"parameters_export_{timestamp}.csv"
+        output_file = f"exported_csv/parameters_export_{timestamp}.csv"
         
         # Exportar datos
         export_parameters_to_csv(session, output_file)
