@@ -9,6 +9,15 @@ class ParameterRepository:
 
     async def get_parameters_with_values(self):
         result = await self.db.execute(
-            select(DatasetParameter).options(joinedload(DatasetParameter.parameter_values))
+            select(DatasetParameter)
+            .options(joinedload(DatasetParameter.parameter_values))
         )
         return result.scalars().unique().all()
+
+    async def get_parameter_by_code(self, parameter_code: str):
+        result = await self.db.execute(
+            select(DatasetParameter)
+            .options(joinedload(DatasetParameter.parameter_values))
+            .where(DatasetParameter.code == parameter_code)
+        )
+        return result.scalars().unique().first()

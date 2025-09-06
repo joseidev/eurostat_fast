@@ -41,14 +41,3 @@ async def read_data(
         return result
     except ValueError as e:
         raise HTTPException(status_code=404, detail={"message": str(e), "application_error_code": 800})
-
-
-@router.get("/parameter")
-async def read_parameter():
-    return {"result": "It should return all parameters and values"}
-
-@router.get("/parameter/{parameter_code}")
-async def read_parameter_by_code(
-    parameter_code: str
-):
-    return {"parameter_code": parameter_code}

@@ -13,3 +13,14 @@ async def read_parameters(
 ):
     parameters = await parameter_repository.get_parameters_with_values()
     return parameters
+
+
+@router.get("/parameter/{parameter_code}", response_model=ParameterResponse)
+async def read_parameter_by_code(
+    parameter_code: str,
+    parameter_repository: ParameterRepository = Depends(get_parameter_repository)
+):
+    parameter = await parameter_repository.get_parameter_by_code(parameter_code)
+    if parameter is None:
+        raise HTTPException(status_code=404, detail="Parameter not found")
+    return parameter
