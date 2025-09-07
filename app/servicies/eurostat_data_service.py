@@ -2,6 +2,7 @@ from app.clients.eurostat import EurostatClient
 from app.models.dataset import Dataset
 from app.repositories.dataset_repository import DatasetRepository
 from typing import Optional, List, Dict, Any
+import re
 
 class EurostatDataService:
     def __init__(
@@ -14,7 +15,7 @@ class EurostatDataService:
 
     def _clean_header(self, header: str) -> str:
         """Clean Eurostat column headers"""
-        # Handle geo\\TIME_PERIOD pattern
+        # Handle geo\TIME_PERIOD pattern
         if header.startswith("geo\\"):
             return "geo"
     
@@ -44,15 +45,45 @@ class EurostatDataService:
                 result.append(row_dict)
         
         return result
+
+    def _reshape_output(self, rows: List[Dict[str, Any]]) -> Dict[str, Any]:
+        if not rows:
+            return {"parameters": {}, "data": []}
+
+        # Detect time keys: YYYY or YYYY-Q[1-4]
+        year_re = re.compile(r"^\d{4}$")
+        quarter_re = re.compile(r"^\d{4}-Q[1-4]$")
+        def is_time_key(k: str) -> bool:
+            return isinstance(k, str) and (year_re.match(k) is not None or quarter_re.match(k) is not None)
+
+        # Candidate parameter keys: non-time, not 'geo'
+        sample = rows[0]
+        candidate_params = [k for k in sample.keys() if k != "geo" and not is_time_key(k)]
+
+        # Keep only those with constant value across rows
+        parameters: Dict[str, Any] = {}
+        for k in candidate_params:
+            v0 = sample.get(k)
+            if all(r.get(k) == v0 for r in rows):
+                parameters[k] = v0
+
+        # Build data array
+        data = []
+        for r in rows:
+            geo = r.get("geo")
+            values = {k: r[k] for k in r.keys() if is_time_key(k)}
+            data.append({"geo": geo, "values": values})
+
+        return {"parameters": parameters, "data": data}
     
     async def get_data(self, dataset_code: str, query_params: Optional[dict]):
         try: 
             dataset: Dataset = await self.dataset_repository.get_by_code(dataset_code)
         except:
-            return []
+            return {"parameters": {}, "data": []}
         params = dataset.fixed_params
         if query_params:
             params |= query_params
         raw_data = self.eurostat_client.get_data(dataset_code, filter_params=params)
-        return self._transform_to_dicts(raw_data)
-        
+        rows = self._transform_to_dicts(raw_data)
+        return self._reshape_output(rows)
